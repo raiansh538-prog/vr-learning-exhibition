@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Interactive VR Learning Exhibition</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='14' fill='%2306b6d4'/></svg>" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/stations.css" />
+  <!-- Local vendored A-Frame 1.7.0 for reliable offline exhibition execution -->
+  <script src="./vendor/aframe.min.js"></script>
+</head>
+<body>
+  <!-- ======================================================================
+       LANDING SCREEN
+       ====================================================================== -->
+  <section id="landing-overlay" class="landing-overlay" aria-label="Exhibition Landing">
+    <div class="landing-container">
+      <header class="landing-header">
+        <div class="brand-pill">WebXR · A-Frame · 3D Modelling · JavaScript</div>
+        <h1 class="landing-title">INTERACTIVE VR LEARNING EXHIBITION</h1>
+        <p class="landing-subtitle">Explore. Create. Interact. Understand.</p>
+        <p class="landing-lead">
+          Step inside four interactive 3D learning stations built by students using HTML5, CSS3, JavaScript ES6+, A-Frame, and WebXR. Walk the exhibition hall, manipulate live 3D demonstrations, inspect real implementation code, or launch guided Presentation Mode.
+        </p>
+        <div class="landing-actions">
+          <button class="btn btn-primary" id="btn-enter-hall">Enter Virtual Exhibition</button>
+          <button class="btn btn-secondary" id="btn-explore-all">Explore All Stations</button>
+          <button class="btn btn-secondary" id="btn-how-to-use">How to Use</button>
+          <button class="btn btn-accent" id="btn-skills-overview">Technical Skills Overview</button>
+          <button class="btn btn-secondary" id="btn-landing-vr">VR Mode: Checking...</button>
+        </div>
+      </header>
+
+      <div id="landing-cards-grid" class="station-cards-grid"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       3D A-FRAME SCENE MOUNT (Hydrated after components register in app.js)
+       ====================================================================== -->
+  <div id="scene-mount"></div>
+
+  <!-- ======================================================================
+       IN-EXHIBITION HUD NAVBAR & UNIVERSAL LEARNING SIDEBAR
+       ====================================================================== -->
+  <nav id="hud-navbar" class="top-navbar hidden" aria-label="Exhibition Navigation">
+    <div class="nav-group">
+      <button class="nav-brand" id="nav-home-btn" title="Return to Overview Screen">
+        <span class="nav-brand-dot"></span>
+        <span>VR Exhibition</span>
+      </button>
+      <div class="station-pills" id="station-pills">
+        <button class="station-pill active" data-station="hall">Hall</button>
+        <button class="station-pill" data-station="gallery">01 Gallery</button>
+        <button class="station-pill" data-station="solar">02 Solar</button>
+        <button class="station-pill" data-station="tinkercad">03 Tinkercad→VR</button>
+        <button class="station-pill" data-station="interaction">04 Interaction</button>
+      </div>
+    </div>
+
+    <div class="nav-group">
+      <div class="mode-switcher" role="tablist" aria-label="Learning Mode">
+        <button class="mode-btn active" data-mode="explore">Explore</button>
+        <button class="mode-btn" data-mode="learn">Learn</button>
+        <button class="mode-btn" data-mode="present">Present</button>
+      </div>
+      <button class="btn btn-sm btn-secondary" id="btn-hud-dpad" title="Toggle On-Screen Walk Pad">Pad</button>
+      <button class="btn btn-sm btn-accent" id="btn-hud-vr">Enter VR</button>
+      <button class="btn btn-sm btn-secondary" id="btn-toggle-sidebar">Hide Panel</button>
+    </div>
+  </nav>
+
+  <button id="sidebar-open-fab" class="sidebar-toggle-fab hidden">Open Station Panel</button>
+
+  <aside id="hud-sidebar" class="hud-sidebar hidden" aria-label="Station Learning & Controls">
+    <div class="sidebar-header">
+      <div class="sidebar-title-wrap">
+        <span class="sidebar-kicker" id="sidebar-kicker">CENTRAL HUB</span>
+        <h2 class="sidebar-title" id="sidebar-title">Virtual Exhibition Hall</h2>
+      </div>
+      <button class="btn btn-sm btn-secondary" id="btn-collapse-sidebar">✕</button>
+    </div>
+
+    <div class="sidebar-tabs">
+      <button class="sidebar-tab active" data-mode="explore">1. Explore</button>
+      <button class="sidebar-tab" data-mode="learn">2. Learn</button>
+      <button class="sidebar-tab" data-mode="present">3. Present</button>
+    </div>
+
+    <div class="sidebar-body" id="sidebar-body"></div>
+  </aside>
+
+  <div id="station-float-banner" class="station-float-banner hidden">
+    <strong>Controls:</strong> Drag mouse to look · <strong>WASD / Arrows</strong> to walk · Click/Gaze glowing objects · Keys <strong>1–4</strong> jump stations (<strong>0</strong> = Hall)
+  </div>
+
+  <!-- Mobile / Touch On-Screen Movement Controls -->
+  <div id="mobile-dpad" class="mobile-controls hidden" aria-label="Movement Controls">
+    <div></div>
+    <button class="dpad-btn" data-move="fwd" aria-label="Walk Forward">▲</button>
+    <div></div>
+    <button class="dpad-btn" data-move="left" aria-label="Strafe Left">◀</button>
+    <button class="dpad-btn" data-move="back" aria-label="Walk Backward">▼</button>
+    <button class="dpad-btn" data-move="right" aria-label="Strafe Right">▶</button>
+  </div>
+
+  <!-- ======================================================================
+       MODAL DIALOG (How to Use / Skills Overview / Code Reveal)
+       ====================================================================== -->
+  <div id="app-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modal-title">Information</h3>
+        <button class="modal-close" id="modal-close-btn">Close</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast-banner" class="toast-banner hidden"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
